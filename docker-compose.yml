@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  weather:
+    build: .
+    image: weather-service:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./weather.db
+    volumes:
+      - ./weather.db:/app/weather.db
